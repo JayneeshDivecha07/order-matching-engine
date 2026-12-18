@@ -8,7 +8,7 @@ whom, at what price. No external libraries apart from JUnit.
 - **Order types**: limit and market orders, with good-'til-cancelled, immediate-or-cancel and fill-or-kill.
 - **Cancel and modify**, with the real-exchange rule that only a quantity *reduction* keeps an order's place in the queue.
 - **Exact prices**: whole pence (`long`), never `double`.
-- **36 unit tests**, including a randomised test that fires 100,000 random orders and checks the book's invariants after every one.
+- **36 unit tests**, including a randomised test that fires 100,000 random orders and cancels and checks the book's invariants after every one.
 - **About 2.6 million operations a second** in a single-threaded benchmark (details below).
 
 ## Try it
@@ -69,8 +69,8 @@ mvn package
 java -cp target/classes io.github.jayneeshdivecha.matching.bench.Benchmark
 ```
 
-The order flow is 70% limit orders clustered around a mid price (so about
-half of them trade), 25% cancels and 5% market orders. There is a warm-up run
+The order flow is 70% limit orders clustered around a mid price (so many of
+them cross and trade), 25% cancels and 5% market orders. There is a warm-up run
 first so the JIT compiler has optimised the code. One run on a small cloud
 Linux VM (Java 21, single thread) gave:
 
